@@ -18,17 +18,20 @@ jobs:
       with:
         arch: x64
 
-    - name: Install CMake and Ninja
-      uses: lukka/get-cmake@latest
+    - name: Download Raylib
+      run: |
+        Invoke-WebRequest -Uri "https://github.com/raysan5/raylib/releases/download/5.0/raylib-5.0_win64_msvc16.zip" -OutFile "raylib.zip"
+        Expand-Archive -Path "raylib.zip" -DestinationPath "."
+        Rename-Item -Path "raylib-5.0_win64_msvc16" -NewName "raylib"
 
-    - name: Configure CMake
-      run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5.0
-
-    - name: Build
-      run: cmake --build build
+    - name: Compile with MSVC
+      run: |
+        cl.exe main.cpp /I raylib\include /link /LIBPATH:raylib\lib raylib.lib opengl32.lib gdi32.lib winmm.lib user32.lib shell32.lib /OUT:FormulaRacing.exe
 
     - name: Upload EXE
       uses: actions/upload-artifact@v4
       with:
         name: FormulaRacing-Windows
-        path: build/FormulaRacing.exe
+        path: |
+          FormulaRacing.exe
+          raylib.dll
