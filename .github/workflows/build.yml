@@ -13,27 +13,23 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
-    # Настраиваем MSVC (компилятор Visual Studio)
     - name: Setup MSVC
       uses: ilammy/msvc-dev-cmd@v1
       with:
         arch: x64
 
-    # Устанавливаем CMake (если его нет)
-    - name: Install CMake
+    - name: Install CMake and Ninja
       uses: lukka/get-cmake@latest
 
-    # Настраиваем проект (теперь CMake найдет MSVC)
+    # Используем Ninja вместо Visual Studio
     - name: Configure CMake
-      run: cmake -B build -G "Visual Studio 17 2022" -A x64
+      run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 
-    # Собираем .exe
     - name: Build
-      run: cmake --build build --config Release
+      run: cmake --build build
 
-    # Выкладываем готовый .exe
     - name: Upload EXE
       uses: actions/upload-artifact@v4
       with:
         name: FormulaRacing-Windows
-        path: build/Release/FormulaRacing.exe
+        path: build/FormulaRacing.exe
