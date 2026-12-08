@@ -13,20 +13,25 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
+    # Настраиваем MSVC (компилятор Visual Studio)
     - name: Setup MSVC
       uses: ilammy/msvc-dev-cmd@v1
       with:
         arch: x64
 
+    # Устанавливаем CMake (если его нет)
     - name: Install CMake
       uses: lukka/get-cmake@latest
 
+    # Настраиваем проект (теперь CMake найдет MSVC)
     - name: Configure CMake
       run: cmake -B build -G "Visual Studio 17 2022" -A x64
 
+    # Собираем .exe
     - name: Build
       run: cmake --build build --config Release
 
+    # Выкладываем готовый .exe
     - name: Upload EXE
       uses: actions/upload-artifact@v4
       with:
