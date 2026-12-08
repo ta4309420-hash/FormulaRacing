@@ -21,9 +21,8 @@ jobs:
     - name: Install CMake and Ninja
       uses: lukka/get-cmake@latest
 
-    # Отключаем проверку версий CMake для старых проектов
     - name: Configure CMake
-      run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+      run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5.0
 
     - name: Build
       run: cmake --build build
