@@ -24,12 +24,10 @@ jobs:
         Expand-Archive -Path "raylib.zip" -DestinationPath "."
         Rename-Item -Path "raylib-5.0_win64_msvc16" -NewName "raylib"
 
-    # Эта команда автоматически найдет main.cpp, где бы он ни лежал (в корне или в src)
     - name: Compile with MSVC
       run: |
-        $file = Get-ChildItem -Path . -Filter main.cpp -Recurse | Select-Object -First 1
-        if ($null -eq $file) { Write-Error "Файл main.cpp не найден в репозитории!"; exit 1 }
-        cl.exe $file.FullName /I raylib\include /link /LIBPATH:raylib\lib raylib.lib opengl32.lib gdi32.lib winmm.lib user32.lib shell32.lib /OUT:FormulaRacing.exe
+        cl.exe src\main.cpp /I raylib\include /link /LIBPATH:raylib\lib raylib.lib opengl32.lib gdi32.lib winmm.lib user32.lib shell32.lib /OUT:FormulaRacing.exe
+        copy raylib\lib\raylib.dll .
 
     - name: Upload EXE
       uses: actions/upload-artifact@v4
